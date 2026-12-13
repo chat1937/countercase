@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore Simpson’s paradox through two interactive school experiments.">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Countercase · A data experiment</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 38 38" width="37" height="37" aria-hidden="true">
+          <rect width="38" height="38" rx="10" fill="#152e33"/>
+          <path d="M8 11h5c5 0 7 16 12 16h5" fill="none" stroke="#ffa884" stroke-width="4"/>
+          <path d="M8 27h5c5 0 7-16 12-16h5" fill="none" stroke="#85e4c8" stroke-width="4"/>
+        </svg>
+        Countercase
+      </div>
+      <div class="steps" aria-label="Lesson progress">
+        <span aria-current="step"><b>1</b> Predict</span>
+        <span><b>2</b> Explore</span>
+        <span><b>3</b> Apply</span>
+      </div>
+      <button id="restart" class="bare" type="button">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3.3 8a7 7 0 1 1 .7 6M3.3 2v6h6"/>
+        </svg>
+        Restart
+      </button>
+    </header>
+    <noscript>Enable JavaScript in your browser to run this experiment. No internet connection is needed.</noscript>
+    <main id="lesson" data-stage="predict">
+      <section class="intro">
+        <p id="case" class="label">Case 01 &nbsp; / &nbsp; Algebra</p>
+        <h1 id="question" tabindex="-1">Which studio teaches <em>better?</em></h1>
+        <p id="context">Students chose one of two algebra studios. Everyone took the same final test. The school wants your advice.</p>
+      </section>
+
+      <figure class="board" aria-labelledby="figureTitle">
+        <figcaption>
+          <h2 id="figureTitle">Final test results</h2>
+          <span class="label tag">Synthetic data</span>
+        </figcaption>
+        <div id="studios"></div>
+        <div class="legend">
+          <span id="dotKey">One dot per student</span>
+          <span><i class="dot"></i><span id="passKey">Passed</span></span>
+          <span><i class="dot hollow"></i><span id="failKey">Didn’t pass</span></span>
+        </div>
+        <p id="gap" aria-live="polite" aria-atomic="true"></p>
+      </figure>
+
+      <div class="controls">
+        <section id="prediction">
+          <h2>What can you conclude?</h2>
+          <div class="choices">
+            <button data-guess="a"><b>A</b> Studio A teaches better.</button>
+            <button data-guess="b"><b>B</b> Studio B teaches better.</button>
+            <button data-guess="unknown"><b>?</b> We can’t tell from these totals.</button>
+          </div>
+          <p class="hint">Choose an answer to see who was in each studio.</p>
+        </section>
+
+        <section id="experiment" hidden>
+          <div class="mix">
+            <h2>Change the class mix</h2>
+            <p>Keep 200 students in each studio. Change the share who took algebra before. Each group keeps its pass rate.</p>
+            <div class="slider">
+              <label for="shareA">Studio A</label>
+              <input type="range" id="shareA" min="5" max="95" step="5" value="20">
+              <output for="shareA" id="valueA">20%</output>
+            </div>
+            <div class="slider">
+              <label for="shareB">Studio B</label>
+              <input type="range" id="shareB" min="5" max="95" step="5" value="80">
+              <output for="shareB" id="valueB">80%</output>
+            </div>
+            <div class="presets">
+              <button data-preset="original">Original</button>
+              <button data-preset="tie">Tie</button>
+              <button data-preset="equal">Equal mix</button>
+            </div>
+            <details id="math">
+              <summary>How do the totals change?</summary>
+              <p>Add the passes from both groups, then divide by all 200 students. A larger group has more weight in the total.</p>
+              <div id="workA"></div>
+              <div id="workB"></div>
+            </details>
+          </div>
+          <p id="challenge" role="status">Can you make A lead overall?</p>
+          <button id="apply" class="primary" disabled>Try a new case <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section id="transfer" hidden>
+          <h2>Which claim fits the data?</h2>
+          <div class="choices">
+            <button data-answer="total"><b>1</b> Shelf A has higher completion for both book lengths.</button>
+            <button data-answer="cause"><b>2</b> Shelf B caused more readers to finish books of each length.</button>
+            <button data-answer="compare"><b>3</b> Shelf B leads for each length. We can’t tell what caused it.</button>
+          </div>
+          <p id="response" tabindex="-1" hidden></p>
+          <button id="again" class="primary" hidden>Run another experiment <span aria-hidden="true">↻</span></button>
+        </section>
+      </div>
+
+      <aside id="lessonNote" hidden>
+        <h2>Simpson’s paradox</h2>
+        <p>A trend can reverse when groups are combined. Always ask who is in each group. Even a comparison within groups can miss differences such as prior grades or study time.</p>
+      </aside>
+    </main>
+    <footer>
+      <span>Countercase &nbsp; / &nbsp; A lesson in data literacy</span>
+      <span>Works offline · No answers saved</span>
+    </footer>
+  </div>
+</body>
+</html>
