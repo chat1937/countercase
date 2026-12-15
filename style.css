@@ -229,3 +229,48 @@ footer { border-top: 1px solid var(--rule); padding: 20px 0 26px; gap: 8px; flex
   .choices button.correct { border: 3px solid Highlight; }
   .choices button.incorrect { border: 2px dashed CanvasText; }
 }
+#optional{border-top:1px solid var(--rule);margin-top:20px;padding-top:8px}
+#optional button{color:var(--green);padding:0;text-decoration:underline;text-underline-offset:4px}
+#optional p{margin-top:1px}
+#inProgress{padding:12px;background:#dcf3e6;border-radius:10px}
+#finishCheck:not([hidden])+#again{background:transparent;color:var(--muted);font-size:14px}
+#assessment{max-width:920px;margin:35px auto 58px}
+#assessment h1{font-size:clamp(36px,5vw,60px);margin:12px 0 18px}
+#assessment p{max-width:78ch}
+#assessment .panel{background:var(--ink);color:var(--paper);border-radius:18px;padding:clamp(15px,3vw,28px);margin:22px 0;box-shadow:0 6px 0 #c8dccf}
+#assessment .panel .label{color:var(--mint)}
+#assessment table{border-collapse:collapse;width:100%;text-align:center;table-layout:fixed}
+#assessment th,#assessment td{padding:11px 3px;border-bottom:1px solid #446161}
+#assessment th[scope=row]{text-align:left;color:var(--apricot)}
+#assessment td{font:normal clamp(17px,3vw,28px) var(--serif)}
+#assessment fieldset{border:0;margin:21px 0;padding:0;min-width:0}
+#assessment legend{padding:0;font-size:17px;font-weight:650;margin-bottom:10px}
+#assessment .options,#assessment .scores,#assessment .actions{display:flex;gap:10px;flex-wrap:wrap}
+#assessment label{display:flex;gap:9px;align-items:center;padding:12px 14px;background:#fffef8;border:1px solid #bec9be;border-radius:10px;cursor:pointer;min-height:48px}
+#assessment label:has(:checked){background:#dcf3e6;border-color:var(--green)}
+#assessment input[type=radio]{accent-color:var(--green);height:17px;width:17px;flex:none;margin:0}
+#assessment input[type=number]{border:0;border-bottom:1px solid var(--green);padding:3px 6px;max-width:92px;color:var(--green);font:600 18px var(--mono);background:transparent}
+#assessment .primary{max-width:340px;margin-top:14px;justify-content:center}
+#assessment .scores{margin:22px 0}
+#assessment .scores div{flex:1 1 145px;padding:17px;border-radius:14px;background:var(--ink);color:white}
+#assessment .scores div:nth-child(2){background:var(--green)}
+#assessment .scores strong{display:block;font:normal 42px var(--serif);color:var(--mint)}
+#assessment .scores div:nth-child(3) strong{color:var(--apricot)}
+#assessment .review{padding:20px 0;border-bottom:1px solid var(--rule)}
+#assessment .review h2{margin-bottom:12px;color:var(--green)}
+#assessment .review p{margin:7px 0}
+#assessment .miss{color:#853c23}
+#assessment .good{color:var(--green)}
+#assessment .formula{font:14px/1.6 var(--mono);color:var(--muted)}
+#assessment .actions{align-items:baseline;margin:20px 0}
+@media(max-width:540px){
+ #assessment{margin-top:24px}#assessment table{font-size:13px}#assessment th{overflow-wrap:anywhere}
+ #assessment label{flex:1 1 100%;padding:10px}
+ #assessment .scores{gap:6px}#assessment .scores div{padding:9px;font-size:13px;flex-basis:72px}
+ #assessment .scores strong{font-size:30px}
+}
+@media print{
+ #assessment .actions,header button{display:none}
+ #assessment .scores,#assessment .review{break-inside:avoid}
+ #assessment .scores div,#assessment .scores strong{color:black!important;background:white!important}
+}

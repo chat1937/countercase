@@ -1,6 +1,8 @@
 # Countercase
 
-An offline lesson on Simpson’s paradox and the limits of causal inference. Open `index.html` in a current browser with JavaScript enabled. Keep `style.css` and `app.js` alongside it. The lesson uses synthetic data and makes no external requests. Restart clears the current attempt.
+An offline lesson on Simpson’s paradox and the limits of causal inference. Open `index.html` in a current browser with JavaScript enabled. Keep `style.css`, `app.js` and `checkpoint.js` alongside it. The lesson uses synthetic data and makes no external requests. Restart clears the current attempt.
+
+For a scored session, choose the optional check before making your first prediction. Complete the lesson, take the second check and solve one unseen scenario. Review the arithmetic and optionally save the local JSON. The scoring protocol and limitations are in `EVALUATION.md`. Run `node test-checkpoint.cjs` to audit the six additional cases.
 
 ## Try the lesson
 

@@ -10,6 +10,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
+  <script defer src="checkpoint.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -65,6 +66,11 @@
             <button data-guess="unknown"><b>?</b> We can’t tell from these totals.</button>
           </div>
           <p class="hint">Choose an answer to see who was in each studio.</p>
+          <div id="optional">
+            <button id="beginCheck" class="bare" type="button">Take the before &amp; after challenge →</button>
+            <p class="hint">Optional · Start before choosing. Compare two short checks and solve a fresh case. Your results stay here.</p>
+          </div>
+          <p id="inProgress" class="hint" hidden>First check locked. Continue through both cases to unlock the second check.</p>
         </section>
 
         <section id="experiment" hidden>
@@ -105,6 +111,7 @@
             <button data-answer="compare"><b>3</b> Shelf B leads for each length. We can’t tell what caused it.</button>
           </div>
           <p id="response" tabindex="-1" hidden></p>
+          <button id="finishCheck" type="button" class="primary" hidden>Take the second check →</button>
           <button id="again" class="primary" hidden>Run another experiment <span aria-hidden="true">↻</span></button>
         </section>
       </div>
@@ -114,9 +121,10 @@
         <p>A trend can reverse when groups are combined. Always ask who is in each group. Even a comparison within groups can miss differences such as prior grades or study time.</p>
       </aside>
     </main>
+    <section id="assessment" aria-labelledby="checkHeading" hidden></section>
     <footer>
       <span>Countercase &nbsp; / &nbsp; A lesson in data literacy</span>
-      <span>Works offline · No answers saved</span>
+      <span>Works offline · Results clear on restart unless you export a copy</span>
     </footer>
   </div>
 </body>
